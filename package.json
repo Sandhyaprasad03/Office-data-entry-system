@@ -1,0 +1,23 @@
+{
+  "name": "office-data-entry-web-app",
+  "version": "1.0.0",
+  "description": "Office data entry web application with Express, SQLite, and vanilla JS frontend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "office",
+    "data-entry",
+    "express",
+    "sqlite",
+    "vanilla-js"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7"
+  }
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Excel Life Data Entry Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button id="menuToggleBtn" class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div id="mobileMenuBackdrop" class="mobile-menu-backdrop hidden" aria-hidden="true"></div>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo-wrap">
+            <div class="brand-logo">
+              <span>EL</span>
+            </div>
+            <div>
+              <h2>Excel Life</h2>
+              <p>Data Entry Panel</p>
+            </div>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+          <button class="nav-btn" data-section="add-entry">Add Entry</button>
+          <button class="nav-btn" data-section="records">Records</button>
+          <button class="nav-btn" data-section="past-employees">Past Employees</button>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div>
+            <h1>Excel Life Data Entry Web Application</h1>
+            <p>Manage employee records.</p>
+          </div>
+          <button id="themeToggleBtn" class="btn btn-secondary theme-toggle-btn" type="button">Dark Mode</button>
+        </header>
+
+        <section id="dashboard" class="section active">
+          <div class="cards-grid">
+            <article class="card">
+              <h3>Total Employees</h3>
+              <p id="totalEmployees">0</p>
+            </article>
+            <article class="card">
+              <h3>Total Departments</h3>
+              <p id="totalDepartments">0</p>
+            </article>
+            <article class="card">
+              <h3>Average Salary</h3>
+              <p id="averageSalary">0</p>
+            </article>
+          </div>
+          <div class="chart-grid">
+            <article class="panel">
+              <h2>Department Distribution</h2>
+              <p class="chart-subtitle">Employee count by department</p>
+              <canvas id="departmentChart" width="640" height="260"></canvas>
+              <p id="departmentChartEmpty" class="chart-empty hidden">No data to display.</p>
+            </article>
+            <article class="panel">
+              <h2>Monthly Joining Trend</h2>
+              <p class="chart-subtitle">Entries grouped by joining month</p>
+              <canvas id="joiningTrendChart" width="640" height="260"></canvas>
+              <p id="joiningTrendChartEmpty" class="chart-empty hidden">No data to display.</p>
+            </article>
+            <article class="panel top-salary-panel">
+              <h2>Top 5 Highest Salaries</h2>
+              <p class="chart-subtitle">Highest paid employees snapshot</p>
+              <canvas id="topSalaryChart" width="960" height="360"></canvas>
+              <p id="topSalaryChartEmpty" class="chart-empty hidden">No data to display.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="add-entry" class="section">
+          <div class="panel">
+            <h2 id="formTitle">Add Employee</h2>
+            <form id="employeeForm" novalidate>
+              <input type="hidden" id="employeeId" />
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="name">Name</label>
+                  <input type="text" id="name" name="name" placeholder="Enter employee name" required />
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" placeholder="Enter work email" required />
+                </div>
+                <div class="form-group">
+                  <label for="department">Department</label>
+                  <input
+                    type="text"
+                    id="department"
+                    name="department"
+                    list="departmentOptions"
+                    placeholder="e.g. HR, IT, Finance"
+                    required
+                  />
+                  <datalist id="departmentOptions">
+                    <option value="HR"></option>
+                    <option value="IT"></option>
+                    <option value="Finance"></option>
+                    <option value="Admin"></option>
+                    <option value="Sales"></option>
+                    <option value="Operations"></option>
+                  </datalist>
+                </div>
+                <div class="form-group">
+                  <label for="salary">Salary</label>
+                  <input type="number" id="salary" name="salary" min="0" step="0.01" placeholder="e.g. 45000" required />
+                </div>
+                <div class="form-group">
+                  <label for="joining_date">Joining Date</label>
+                  <input type="date" id="joining_date" name="joining_date" required />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submitBtn">Add Employee</button>
+                <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel Edit</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="records" class="section">
+          <div class="panel">
+            <h2>Employee Records</h2>
+            <div class="filter-bar">
+              <div class="filter-group">
+                <label for="departmentFilter">Filter by Department</label>
+                <select id="departmentFilter">
+                  <option value="">All Departments</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="searchFilter">Search</label>
+                <input type="text" id="searchFilter" placeholder="Name or email" />
+              </div>
+              <div class="filter-group filter-action">
+                <button type="button" class="btn btn-secondary" id="clearFiltersBtn">Clear Filters</button>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table aria-label="Employee records table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Salary</th>
+                    <th>Joining Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="recordsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="past-employees" class="section">
+          <div class="panel">
+            <h2>Past Employees</h2>
+            <div class="table-wrapper">
+              <table aria-label="Past employee records table">
+                <thead>
+                  <tr>
+                    <th>Archive ID</th>
+                    <th>Previous ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Salary</th>
+                    <th>Joining Date</th>
+                    <th>Deleted At</th>
+                  </tr>
+                </thead>
+                <tbody id="pastRecordsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="loaderOverlay" class="loader-overlay hidden" aria-live="polite" aria-label="Loading">
+      <div class="loader-spinner"></div>
+      <p>Processing request...</p>
+    </div>
+
+    <div id="successModal" class="success-modal hidden" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+      <div class="success-modal-content">
+        <h3 id="successTitle">Success</h3>
+        <p id="successMessage">Data punched successfully.</p>
+        <button id="closeSuccessModalBtn" class="btn btn-primary" type="button">OK</button>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
